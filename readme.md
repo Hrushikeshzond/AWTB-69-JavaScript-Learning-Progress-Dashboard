@@ -1,5 +1,5 @@
 # JavaScript Learning Progress Dashboard
-
+## css styling
 ## Description
 A simple web application developed using HTML, CSS, and JavaScript.
 
