@@ -1,0 +1,188 @@
+<html>
+<head>
+<title>JavaScript Learning Progress Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f0f4f8;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    width:450px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#result{
+    margin-top:20px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    background:#f9f9f9;
+}
+
+ul{
+    padding-left:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>JavaScript Learning Progress Dashboard</h1>
+
+<form id="progressForm">
+
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter Name">
+
+<label>Roll Number</label>
+<input type="text" id="roll" placeholder="Enter Roll Number">
+
+<label>Topics Completed</label>
+<input type="number" id="topics" placeholder="Enter Topics Completed">
+
+<label>Practice Hours</label>
+<input type="number" id="hours" placeholder="Enter Practice Hours">
+
+<label>Confidence Rating (1-10)</label>
+<input type="number" id="confidence" min="1" max="10" placeholder="1 to 10">
+
+<button type="button" onclick="checkProgress()">Check Progress</button>
+
+</form>
+
+<div id="result"></div>
+
+<h2>JavaScript Topics Learned</h2>
+<ul id="topicList"></ul>
+
+</div>
+
+<script>
+
+const topicsLearned = [
+    "Variables and Data Types",
+    "Functions",
+    "DOM Manipulation"
+];
+
+const topicList = document.getElementById("topicList");
+
+topicsLearned.forEach(topic => {
+    let li = document.createElement("li");
+    li.innerHTML = topic;
+    topicList.appendChild(li);
+});
+
+function calculateCategory(topics, hours, confidence){
+
+    let score = topics + hours + confidence;
+
+    if(score >= 35){
+        return "Excellent Progress";
+    }
+    else if(score >= 20){
+        return "Good Progress";
+    }
+    else{
+        return "Needs Improvement";
+    }
+}
+
+function checkProgress(){
+
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("roll").value.trim();
+    let topics = parseInt(document.getElementById("topics").value);
+    let hours = parseInt(document.getElementById("hours").value);
+    let confidence = parseInt(document.getElementById("confidence").value);
+
+    
+    if(name=="" || roll=="" || isNaN(topics) || isNaN(hours) || isNaN(confidence)){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if(confidence<1 || confidence>10){
+        alert("Confidence Rating should be between 1 and 10.");
+        return;
+    }
+
+    let lastDigit = parseInt(roll.charAt(roll.length-1));
+
+    if(isNaN(lastDigit)){
+        alert("Roll Number must end with a digit.");
+        return;
+    }
+
+    let condition = "";
+
+    if(lastDigit % 2 == 0){
+        topics += 2;
+        condition = "Even Roll Number → Added 2 Topics";
+    }
+    else{
+        hours += 2;
+        condition = "Odd Roll Number → Added 2 Practice Hours";
+    }
+
+    let category = calculateCategory(topics, hours, confidence);
+
+    document.getElementById("result").innerHTML = `
+        <h3>Learning Progress</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Roll Number:</b> ${roll}</p>
+        <p><b>Topics Completed:</b> ${topics}</p>
+        <p><b>Practice Hours:</b> ${hours}</p>
+        <p><b>Confidence Rating:</b> ${confidence}</p>
+        <p><b>Condition Applied:</b> ${condition}</p>
+        <p><b>Progress Category:</b> ${category}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
